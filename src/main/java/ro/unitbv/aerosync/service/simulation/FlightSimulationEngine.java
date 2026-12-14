@@ -68,7 +68,6 @@ public class FlightSimulationEngine {
     }
 
     private void tick(int minutesStep) {
-        // Totul rulează pe firul UI: lista observabilă nu este thread-safe.
         runOnUiThread(() -> {
             LocalDateTime nextTime = simulatedClock.get().plusMinutes(minutesStep);
             simulatedClock.set(nextTime);
